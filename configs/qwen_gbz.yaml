@@ -1,0 +1,43 @@
+model_cfgs:
+  model_template: "qwen2"
+  model_name_or_path: "Qwen/Qwen2.5-Math-7B-Instruct"
+  model_max_length: 
+
+train_cfgs:
+  per_device_train_batch_size: 
+  gradient_accumulation_steps: 
+  epochs: 
+  learning_rate: 
+  seed: 
+  eval_interval: 
+  save_interval: 
+  bf16: false
+  fp16: true
+
+data_cfgs:
+  train_datasets: "path "
+  eval_datasets: []
+
+lora_cfgs:
+  use_lora: true
+  task_type: "CAUSAL_LM"
+  inference_mode: false
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+bnb_cfgs:
+  use_bnb: true
+  load_in_4bit: true
+  load_in_8bit: false
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "float16"
+  bnb_4bit_use_double_quant: true
